@@ -6,15 +6,15 @@
 ## 1. 지금
 
 - 기획, 그림, 시안 완료
-- 앱 뼈대, 일간 계산 함수 완료 (main)
-- 택시 대화 완료. 브랜치 `feat/taxi-ride-v1-dalre`
+- 앱 뼈대, 일간 계산, 택시 대화 완료 (main)
+- 마을 도착·주민증·잘 맞는 이웃 완료. 브랜치 `feat/arrive-v1-dalre`
   - 실행 `pnpm dev`, 검사 `pnpm typecheck` · `pnpm lint` · `pnpm test` · `pnpm build`
   - 코드 `src/pages/move-in/`
   - 일간 `utils/get-ilgan.ts`: `getIlgan(생일, 오늘)` → 주민 id, 또는 `not-exist` · `before-1900` · `future`
-  - 화면 `components/ride/`(장면·대화창·타이핑), `components/ride-reply/`(단계별 대답)
-  - 단계 `constants/ride-steps.ts`, 대사 `constants/ride-script.ts`(시안 그대로)
-  - 폼 값(해·월·일·네 글자)은 react-hook-form, 화면·단계·주민 id는 zustand `store/move-in-store.ts`
-  - 내리면 임시 도착 화면 `components/arrive/arrive-placeholder.tsx`(주민 id, 성격유형, 다시 타기). 할 일 4에서 바꾼다
+  - 화면 `components/ride/`·`ride-reply/`(택시), `arrive/`(도착), `card/`(주민증·이웃). `move-in-container.tsx`가 view 맵으로 고른다
+  - 폼 값(해·월·일·네 글자)은 react-hook-form, 화면·단계·주민 id·포즈는 zustand `store/move-in-store.ts`. 도착·주민증은 `hooks/use-resident.ts`로 읽는다
+  - 포즈 원본은 `design/characters/poses.json`을 `@design/*` 별칭으로 직접 읽는다(`constants/poses.ts`). 시안 데이터는 `constants/`(cats·pose-lines·first-pose·type-codes·bonds), 계산은 `utils/`(+ 테스트)
+  - 다음 할 일(지도) 설계 합의본은 `private/specs/2026-12-29-village-map-design.md`(git 밖)
 - 시안: `design/prototype/index.html`
   - 택시 대화 → 마을 도착 → 주민증 → 잘 맞는 이웃 → 마을 지도
   - "바로 쓰기" 누르면 신청서로 전환
@@ -37,16 +37,24 @@
   - 처음 들어온 greet 말고는 단계마다 첫 칸에 초점
   - 타이핑 글자는 스크린리더에서 숨기고 전체 대사를 따로 둠
   - "년생이요" 간격 5px (시안 10px)
+- 마을 도착·주민증은 시안 그대로. 시안과 다른 점
+  - 다음 포즈 순서는 시안이 아니라 `poses.json` 순서
+  - vh 대신 dvh, 지도 확대 식의 높이는 도착 화면 컨테이너 높이
+  - 고양이 사진 alt 비움(옆 글자와 중복), 화면이 바뀔 때 제목에 초점을 주되 테두리는 숨김
+  - 지도 그림은 내리기 단계에서, 포즈 그림은 도착 화면에서 미리 받음
+  - 주민증 버튼 줄은 나타난 직후 300ms 클릭 무시("주민증 받기" 더블클릭이 "다시 하기"로 떨어짐)
+- 성격유형 16개 순서(`TYPE_CODES`)는 지도 지역 순서. 지도 이름표 Tab 순서로 쓴다
 - 디자인 토큰은 `src/index.css`의 `@theme`, 기본 글꼴·색·줄높이는 `src/app.tsx`의 `<main>` 클래스
-- 경로 별칭 없음. 할 일 4에서 `../../../`가 생기면 그때 제안
+  - 쉼표로 여러 개 잇는 drop-shadow 토큰은 `@theme inline`에 둔다(일반 `@theme`이면 Tailwind 4.3이 var() 하나로 감싸 무효)
+- 경로 별칭 `@design/*` → `design/*` (`tsconfig.app.json` paths + `vite.config.ts` `resolve.tsconfigPaths`)
 
 ## 3. 할 일
 
 1. [x] 프로젝트 뼈대 (설정·의존성은 확인 후)
 2. [x] 일간 계산 함수, 테스트 (`docs/product.md` 3절)
 3. [x] 택시 대화
-4. [ ] 마을 도착, 주민증, 잘 맞는 이웃 (임시 도착 화면 교체. 제목에 초점을 줄 때 생기는 파란 테두리를 둘지 정하기)
-5. [ ] 마을 지도
+4. [x] 마을 도착, 주민증, 잘 맞는 이웃
+5. [ ] 마을 지도 (주민증 버튼 줄에 "마을 지도" 추가. 버튼이 세 개가 되면 버튼 컴포넌트로 뺀다)
 6. [ ] 신청서
 7. [ ] 이미지 저장, 공유 링크 (고양이 id, 성격유형만)
 8. [ ] 공개 전: 비슷한 캐릭터 검색, 생성 이미지 이용 조건, 대사 다듬기
