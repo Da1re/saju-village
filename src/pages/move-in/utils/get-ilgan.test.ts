@@ -5,11 +5,12 @@ import { getIlgan } from './get-ilgan';
 const TODAY = { year: 2026, month: 12, day: 29 };
 
 describe('getIlgan', () => {
-  // docs/product.md 3절 표. 2000-01-01 은 만세력 대조 전이라 넣지 않는다
+  // docs/product.md 3절 표
   it.each([
     { label: '2024-01-01 갑자', birth: { year: 2024, month: 1, day: 1 }, stem: 'gap' },
     { label: '2024-02-10 갑진', birth: { year: 2024, month: 2, day: 10 }, stem: 'gap' },
     { label: '2024-12-31 기사', birth: { year: 2024, month: 12, day: 31 }, stem: 'gi' },
+    { label: '2000-01-01 무오', birth: { year: 2000, month: 1, day: 1 }, stem: 'mu' },
   ])('$label', ({ birth, stem }) => {
     expect(getIlgan(birth, TODAY)).toEqual({ ok: true, stem });
   });
