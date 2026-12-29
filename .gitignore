@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+.vercel/
+.env
+.env.*
+*.log
+.DS_Store
+__pycache__/
+
+# 개인 기록과 원본 그림. 공개하지 않는다
+private/
