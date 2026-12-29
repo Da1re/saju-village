@@ -21,6 +21,8 @@
   --color-focus: #2f6fd6;
   --color-sea: #8ccbe3;
   --color-pen: #2f55a8;
+  --color-mate-tag: #f9a9b4;
+  --color-folk-border: #d9c8ae;
 
   --font-game: 'Nanum Gothic', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   --font-hand: 'Gaegu', 'Apple SD Gothic Neo', sans-serif;
@@ -114,6 +116,7 @@
 /* 쉼표로 여러 개를 잇는 drop-shadow 는 일반 @theme 에 두면 Tailwind 가 var() 하나로 감싸 filter 가 무효가 된다. inline 이어야 하나씩 풀린다 */
 @theme inline {
   --drop-shadow-sticker: 3px 0 #fff, -3px 0 #fff, 0 3px #fff, 0 -3px #fff, 0 8px 10px #58422f55;
+  --drop-shadow-outline: 1.5px 0 #fff, -1.5px 0 #fff, 0 1.5px #fff, 0 -1.5px #fff;
 }
 
 @layer base {

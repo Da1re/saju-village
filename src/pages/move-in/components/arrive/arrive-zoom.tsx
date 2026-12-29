@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import { useResident } from '../../hooks';
-import { getTypeProfile } from '../../utils';
+import { getSceneSrc, getTypeProfile } from '../../utils';
 
 /**
  * 기본 transform 이 끝 모양(내 마을 2.3배 확대)이고 fly 는 섬 전체 모양에서 출발만 한다. 동작 줄이기에서는 바로 끝 모양이 보인다.
@@ -13,7 +13,7 @@ export function ArriveZoom() {
   return (
     <div aria-hidden="true" className="absolute inset-0 overflow-hidden bg-sea">
       <img
-        src="/img/scene/map.webp"
+        src={getSceneSrc('map')}
         width={2048}
         height={2048}
         alt=""

@@ -4,6 +4,7 @@ import type { MoveInView } from '../store';
 import { getCheckColor } from '../utils';
 import { ArriveContainer } from './arrive';
 import { CardContainer } from './card';
+import { MapContainer } from './map';
 import { RideContainer } from './ride';
 
 /** 렌더 중에 컴포넌트를 고르면 화면 상태가 날아갈 수 있어 모듈 레벨 맵에서 꺼내 쓴다 */
@@ -11,6 +12,7 @@ const SCREENS: Record<MoveInView, ComponentType> = {
   ride: RideContainer,
   arrive: ArriveContainer,
   card: CardContainer,
+  map: MapContainer,
 };
 
 function MoveInScreen() {

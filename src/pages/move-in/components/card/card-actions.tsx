@@ -1,10 +1,13 @@
 import { useEffect, useRef } from 'react';
 import { useRestartRide } from '../../hooks';
+import { useMoveInStore } from '../../store';
+import { CardActionButton } from './card-action-button';
 import { useCardPose } from './use-card-pose';
 
 export function CardActions() {
   const { showNext } = useCardPose();
   const restart = useRestartRide();
+  const showMap = useMoveInStore((state) => state.showMap);
   const mountedAt = useRef(0);
 
   useEffect(() => {
@@ -19,20 +22,9 @@ export function CardActions() {
 
   return (
     <div className="mt-4.5 flex gap-2.5 min-[800px]:mx-auto min-[800px]:w-[400px]">
-      <button
-        type="button"
-        onClick={guard(showNext)}
-        className="h-13 flex-1 rounded-[26px] border-3 border-line bg-cream font-extrabold hover:bg-white"
-      >
-        다른 포즈
-      </button>
-      <button
-        type="button"
-        onClick={guard(restart)}
-        className="h-13 flex-1 rounded-[26px] border-3 border-line bg-cream font-extrabold hover:bg-white"
-      >
-        다시 하기
-      </button>
+      <CardActionButton onClick={guard(showNext)}>다른 포즈</CardActionButton>
+      <CardActionButton onClick={guard(showMap)}>마을 지도</CardActionButton>
+      <CardActionButton onClick={guard(restart)}>다시 하기</CardActionButton>
     </div>
   );
 }

@@ -7,6 +7,10 @@ describe('getCheckColor', () => {
     expect(getCheckColor('arrive', 'gap')).toBe('var(--color-check)');
   });
 
+  it('지도는 바다 바탕이 덮어서 기본 분홍', () => {
+    expect(getCheckColor('map', 'gap')).toBe('var(--color-check)');
+  });
+
   it('주민증은 고양이 체크 색', () => {
     expect(getCheckColor('card', 'gap')).toBe('#9ccc7c');
   });

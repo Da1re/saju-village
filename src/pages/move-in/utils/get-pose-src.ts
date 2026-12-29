@@ -4,3 +4,11 @@ import type { StemId } from '../constants';
 export function getPoseSrc(stem: StemId, pose: string): string {
   return `/img/${stem}/${pose}.webp`;
 }
+
+export function getLineupSrc(stem: StemId): string {
+  return `/img/lineup/${stem}.webp`;
+}
+
+export function getSceneSrc(name: string): string {
+  return `/img/scene/${name}.webp`;
+}

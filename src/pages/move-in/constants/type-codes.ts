@@ -22,6 +22,9 @@ export const TYPE_CODES = [
 
 export type TypeCode = (typeof TYPE_CODES)[number];
 
+/** 유형이 없는 주민은 사는 마을이 없어 시안처럼 노을 언덕 마을에서 지도를 연다 */
+export const FALLBACK_SPOT: TypeCode = 'INFP';
+
 export type TypeLetter = 'E' | 'I' | 'S' | 'N' | 'T' | 'F' | 'J' | 'P';
 
 // 수식어는 cats.js TYPES, 마을은 ride.js VILLAGES, 자리는 map.js SPOTS 를 그대로 옮겼다. 문구는 초안이다
