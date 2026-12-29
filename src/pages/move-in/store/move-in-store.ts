@@ -2,7 +2,7 @@ import { RIDE_STEPS } from '../constants';
 import type { RideStep, StemId } from '../constants';
 import { createStore } from './create-store';
 
-export type MoveInView = 'ride' | 'arrive';
+export type MoveInView = 'ride' | 'arrive' | 'card';
 
 const initialState = {
   view: 'ride' as MoveInView,
@@ -10,6 +10,8 @@ const initialState = {
   /** 처음 들어온 greet 에서만 초점을 주지 않으려고 한 번이라도 단계를 옮겼는지 기억한다 */
   moved: false,
   stem: null as StemId | null,
+  /** 주민증에서 넘겨 본 포즈 이름. null 이면 성격유형에 맞는 첫 포즈를 보여 준다 */
+  pose: null as string | null,
 };
 
 type MoveInFields = typeof initialState;
@@ -20,6 +22,8 @@ type MoveInState = MoveInFields & {
   goPrev: () => void;
   goTo: (step: RideStep) => void;
   getOff: (stem: StemId) => void;
+  showCard: () => void;
+  changePose: (pose: string) => void;
   reset: () => void;
 };
 
@@ -35,6 +39,8 @@ export const { Provider: MoveInStoreProvider, useStore: useMoveInStore } =
     goPrev: () => set((state) => ({ stepIndex: Math.max(state.stepIndex - 1, 0), moved: true })),
     goTo: (step) => set({ stepIndex: RIDE_STEPS.indexOf(step), moved: true }),
     getOff: (stem) => set({ view: 'arrive', stem }),
+    showCard: () => set({ view: 'card' }),
+    changePose: (pose) => set({ pose }),
     // 다시 타기로 돌아온 greet 는 첫 버튼에 초점을 줘야 해서 moved 는 true 로 둔다
     reset: () => set({ ...initialState, moved: true }),
   }));

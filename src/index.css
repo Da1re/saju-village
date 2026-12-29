@@ -1,5 +1,5 @@
 /* 원격 @import 는 다른 규칙보다 앞에 있어야 브라우저가 무시하지 않는다. 방문자 IP 는 구글로 가지만 생일은 가지 않는다 */
-@import url('https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Nanum+Gothic:wght@700;800&display=swap');
 @import 'tailwindcss';
 
 @theme {
@@ -19,19 +19,32 @@
   --color-hint: #c9b99f;
   --color-cab: #2c2a2b;
   --color-focus: #2f6fd6;
+  --color-sea: #8ccbe3;
+  --color-pen: #2f55a8;
 
   --font-game: 'Nanum Gothic', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-hand: 'Gaegu', 'Apple SD Gothic Neo', sans-serif;
   /* 시안은 글자 크기와 상관없이 줄높이 1.6 을 쓴다. text-base·text-lg 가 기본 줄높이로 덮어쓰지 않게 맞춘다 */
   --leading-game: 1.6;
   --text-base--line-height: 1.6;
   --text-lg--line-height: 1.6;
 
   --radius-button: 14px;
+  --radius-board: 28px;
 
   --shadow-cab: 0 0 60px #58422f55;
+  --shadow-paper: 0 14px 30px #58422f33;
 
   --animate-road: road 70s linear infinite;
   --animate-bump: bump 2.2s infinite;
+  /* 아래 애니메이션은 시작(과 중간) 모양만 적고 요소 기본 스타일을 끝 모양으로 둔다. 동작 줄이기에서 끝 화면이 바로 보이게 하려는 것이다 */
+  --animate-fly: fly 1.9s cubic-bezier(0.6, 0, 0.2, 1);
+  /* 지연 동안 보였다 사라지지 않게 both 로 시작 모양을 미리 채운다 */
+  --animate-board: board 0.4s 1.5s both;
+  --animate-hello: hello 0.7s 1.7s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  --animate-up: up 0.5s cubic-bezier(0.2, 1.1, 0.4, 1);
+  --animate-stamp: stamp 0.3s 0.55s cubic-bezier(0.3, 0, 0.2, 1) both;
+  --animate-swap: swap 0.35s;
 
   @keyframes road {
     to {
@@ -52,6 +65,55 @@
       transform: translateY(0.25%);
     }
   }
+
+  /* 섬 전체가 화면 가운데 보이는 모양. 높이는 도착 화면 컨테이너 높이와 같은 식이다 */
+  @keyframes fly {
+    from {
+      transform: translate(calc(50dvw - 50dvmax), calc(max(100dvh, 620px) / 2 - 50dvmax)) scale(1);
+    }
+  }
+
+  @keyframes board {
+    from {
+      opacity: 0;
+      transform: translateY(-14px);
+    }
+  }
+
+  @keyframes hello {
+    from {
+      transform: translateY(30%) scale(0);
+    }
+    60% {
+      transform: translateY(-4%) scale(1.05, 0.96);
+    }
+  }
+
+  @keyframes up {
+    from {
+      opacity: 0;
+      transform: translateY(50px) rotate(-2deg);
+    }
+  }
+
+  /* 도장의 기본 기울기(-14deg)를 keyframes 에도 적어야 찍히는 동안 똑바로 섰다가 기울지 않는다 */
+  @keyframes stamp {
+    from {
+      opacity: 0;
+      transform: rotate(-14deg) scale(2.4);
+    }
+  }
+
+  @keyframes swap {
+    40% {
+      transform: scale(1.06, 0.92);
+    }
+  }
+}
+
+/* 쉼표로 여러 개를 잇는 drop-shadow 는 일반 @theme 에 두면 Tailwind 가 var() 하나로 감싸 filter 가 무효가 된다. inline 이어야 하나씩 풀린다 */
+@theme inline {
+  --drop-shadow-sticker: 3px 0 #fff, -3px 0 #fff, 0 3px #fff, 0 -3px #fff, 0 8px 10px #58422f55;
 }
 
 @layer base {

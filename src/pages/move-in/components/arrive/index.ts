@@ -1,1 +1,1 @@
-export { ArrivePlaceholder } from './arrive-placeholder';
+export { ArriveContainer } from './arrive-container';

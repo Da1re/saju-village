@@ -1,18 +1,35 @@
+import type { ComponentType, CSSProperties } from 'react';
 import { useMoveInStore } from '../store';
-import { ArrivePlaceholder } from './arrive';
+import type { MoveInView } from '../store';
+import { getCheckColor } from '../utils';
+import { ArriveContainer } from './arrive';
+import { CardContainer } from './card';
 import { RideContainer } from './ride';
+
+/** 렌더 중에 컴포넌트를 고르면 화면 상태가 날아갈 수 있어 모듈 레벨 맵에서 꺼내 쓴다 */
+const SCREENS: Record<MoveInView, ComponentType> = {
+  ride: RideContainer,
+  arrive: ArriveContainer,
+  card: CardContainer,
+};
 
 function MoveInScreen() {
   const view = useMoveInStore((state) => state.view);
-  if (view === 'arrive') return <ArrivePlaceholder />;
+  const Screen = SCREENS[view];
 
-  return <RideContainer />;
+  return <Screen />;
 }
 
-/** 체크 색은 화면마다 바뀔 예정이라 document 가 아니라 이 루트의 --check 변수로 둔다 */
+/** 체크 색은 주민증에서 내 고양이 색으로 바뀌어서 document 가 아니라 이 루트의 --check 변수로 둔다 */
 export function MoveInContainer() {
+  const view = useMoveInStore((state) => state.view);
+  const stem = useMoveInStore((state) => state.stem);
+
   return (
-    <div className="min-h-dvh [--check:var(--color-check)] [background:linear-gradient(90deg,color-mix(in_srgb,var(--check)_48%,transparent)_50%,transparent_50%)_0_0/44px_44px_fixed,linear-gradient(color-mix(in_srgb,var(--check)_48%,transparent)_50%,transparent_50%)_0_0/44px_44px_fixed,var(--color-white)]">
+    <div
+      style={{ '--check': getCheckColor(view, stem) } as CSSProperties}
+      className="min-h-dvh [background:linear-gradient(90deg,color-mix(in_srgb,var(--check)_48%,transparent)_50%,transparent_50%)_0_0/44px_44px_fixed,linear-gradient(color-mix(in_srgb,var(--check)_48%,transparent)_50%,transparent_50%)_0_0/44px_44px_fixed,var(--color-white)]"
+    >
       <MoveInScreen />
     </div>
   );
