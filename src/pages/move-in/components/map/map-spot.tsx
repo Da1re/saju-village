@@ -1,4 +1,5 @@
 import type { TypeCode } from '../../constants';
+import { useIsFriend } from '../../hooks';
 import { useMapStore } from '../../store';
 import { getLineupSrc, getTypeProfile } from '../../utils';
 import type { SpotLodger } from '../../utils';
@@ -10,10 +11,19 @@ interface LodgerTag {
   srText: string;
 }
 
-const LODGER_TAGS: Record<SpotLodger['role'], LodgerTag> = {
+const LODGER_TAGS: Record<SpotLodger['role'] | 'friend', LodgerTag> = {
   mine: { label: '나', className: 'bg-sun', srText: ', 내 마을' },
   mate: { label: '단짝', className: 'bg-mate-tag', srText: ', 단짝 마을' },
+  friend: { label: '친구', className: 'bg-sun', srText: ', 친구 마을' },
 };
+
+/** 친구 주민증으로 연 지도에서 주인공 고양이는 내가 아니라 친구라서 "나" 대신 "친구"를 붙인다 */
+function getLodgerTag(lodger: SpotLodger | null, isFriend: boolean): LodgerTag | null {
+  if (!lodger) return null;
+  if (lodger.role === 'mine' && isFriend) return LODGER_TAGS.friend;
+
+  return LODGER_TAGS[lodger.role];
+}
 
 /** 고른 이름표가 이웃 이름표에, 서 있는 고양이가 빈 마을 이름표에 가려지지 않게 겹침 순서를 고른다 */
 function getSpotLayer(pressed: boolean, lodger: SpotLodger | null): string {
@@ -31,9 +41,10 @@ interface MapSpotProps {
 export function MapSpot({ type, lodger }: MapSpotProps) {
   const pressed = useMapStore((state) => state.spot === type);
   const pickSpot = useMapStore((state) => state.pickSpot);
+  const isFriend = useIsFriend();
   const { village, spot } = getTypeProfile(type);
   const [x, y] = spot;
-  const tag = lodger ? LODGER_TAGS[lodger.role] : null;
+  const tag = getLodgerTag(lodger, isFriend);
   const labelClass = pressed ? 'bg-line text-white' : 'bg-cream group-hover:bg-white';
 
   return (

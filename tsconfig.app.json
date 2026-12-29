@@ -14,7 +14,7 @@
     "moduleDetection": "force",
     "noEmit": true,
     "jsx": "react-jsx",
-    "paths": { "@design/*": ["./design/*"] },
+    "paths": { "@design/*": ["./design/*"], "@/*": ["./src/*"] },
 
     "noUnusedLocals": true,
     "noUnusedParameters": true,
