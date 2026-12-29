@@ -5,7 +5,12 @@
 
 ## 1. 지금
 
-- 기획, 그림, 시안 완료. 앱 코드 없음
+- 기획, 그림, 시안 완료
+- 앱 뼈대, 일간 계산 함수 완료. 화면은 아직 없음
+  - 브랜치 `feat/app-setup-v1-dalre` (푸시 전)
+  - 실행 `pnpm dev`, 검사 `pnpm typecheck` · `pnpm lint` · `pnpm test` · `pnpm build`
+  - 코드 `src/pages/move-in/`
+  - 일간 `utils/get-ilgan.ts`: `getIlgan(생일, 오늘)` → 주민 id, 또는 `not-exist` · `before-1900` · `future`
 - 시안: `design/prototype/index.html`
   - 택시 대화 → 마을 도착 → 주민증 → 잘 맞는 이웃 → 마을 지도
   - "바로 쓰기" 누르면 신청서로 전환
@@ -19,17 +24,21 @@
 - 성격유형은 상황 질문 4개 또는 직접 선택
 - 태어난 시간·도시는 첫 버전에서 제외
 - 스택: React 19, TypeScript, Vite, Tailwind, Vercel. 서버 없음
+- TypeScript는 6.0 고정 (typescript-eslint 8.77이 6.1 미만만 지원)
+- 생일은 1900-01-01부터 오늘까지 받는다. 일진은 자정 기준
+- 순수 계산 함수는 기능 폴더의 `utils/`에 둔다
 
 ## 3. 할 일
 
-1. [ ] 프로젝트 뼈대 (설정·의존성은 확인 후)
-2. [ ] 일간 계산 함수, 테스트 (`docs/product.md` 3절)
+1. [x] 프로젝트 뼈대 (설정·의존성은 확인 후)
+2. [x] 일간 계산 함수, 테스트 (`docs/product.md` 3절)
 3. [ ] 택시 대화
 4. [ ] 마을 도착, 주민증, 잘 맞는 이웃
 5. [ ] 마을 지도
 6. [ ] 신청서
 7. [ ] 이미지 저장, 공유 링크 (고양이 id, 성격유형만)
 8. [ ] 공개 전: 비슷한 캐릭터 검색, 생성 이미지 이용 조건, 대사 다듬기
+9. [ ] 2000-01-01 무오 만세력 대조 후 테스트에 추가
 
 ## 4. 그림
 
@@ -37,6 +46,7 @@
 - id: `gap eul byeong jeong mu gi gyeong sin im gye`
 - 화면용 WebP: `design/prototype/img/`
   - 고양이 `make_webp.py`, 택시·풍경·지도 `make_scene.py`
+  - 앱은 복사본 `public/img/`를 쓴다. WebP를 다시 만들면 같이 복사
 - 원본 시트는 git에 없는 `private/`
 - 기사님 말하는 입: 택시 그림 위에 `talk.webp` 겹치기
 - 배경·소품 SVG로 그리지 않기 (고양이랑 안 어울림)
