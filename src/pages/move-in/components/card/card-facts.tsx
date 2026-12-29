@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { CATS, HABITS } from '../../constants';
 import { useResident } from '../../hooks';
 import { formatBirth } from '../../utils';
+import { useBirth } from './use-birth';
 
 interface FactRowProps {
   label: string;
@@ -32,12 +33,19 @@ function HabitRow() {
   );
 }
 
+function BirthRow() {
+  const birth = useBirth();
+  if (!birth) return null;
+
+  return <FactRow label="태어난 날">{formatBirth(birth)}</FactRow>;
+}
+
 export function CardFacts() {
-  const { stem, birth } = useResident();
+  const { stem } = useResident();
 
   return (
     <dl className="grid px-1 min-[800px]:[grid-area:3/2/5/3] min-[800px]:self-start">
-      <FactRow label="태어난 날">{formatBirth(birth)}</FactRow>
+      <BirthRow />
       <FactRow label="타고난 것">{CATS[stem].about}</FactRow>
       <HabitRow />
     </dl>

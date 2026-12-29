@@ -1,5 +1,5 @@
 import { RIDE_STEPS } from '../constants';
-import type { RideStep, StemId } from '../constants';
+import type { RideStep, StemId, TypeCode } from '../constants';
 import { createStore } from './create-store';
 
 export type MoveInView = 'ride' | 'apply' | 'arrive' | 'card' | 'map';
@@ -16,6 +16,8 @@ const initialState = {
   stem: null as StemId | null,
   /** 주민증에서 넘겨 본 포즈 이름. null 이면 성격유형에 맞는 첫 포즈를 보여 준다 */
   pose: null as string | null,
+  /** null 이 아니면 링크로 받은 친구 주민증이다. 친구 유형은 폼 글자가 아니라 링크에서 와서 따로 둔다 */
+  friend: null as { type: TypeCode | null } | null,
 };
 
 type MoveInFields = typeof initialState;
