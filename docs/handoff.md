@@ -6,15 +6,16 @@
 ## 1. 지금
 
 - 기획, 그림, 시안 완료
-- 앱 뼈대, 일간 계산, 택시 대화 완료 (main)
-- 마을 도착·주민증·잘 맞는 이웃 완료. 브랜치 `feat/arrive-v1-dalre`
+- 앱 뼈대, 일간 계산, 택시 대화, 마을 도착·주민증·잘 맞는 이웃 완료 (main)
+- 마을 지도 완료. 브랜치 `feat/village-map-v1-dalre`
   - 실행 `pnpm dev`, 검사 `pnpm typecheck` · `pnpm lint` · `pnpm test` · `pnpm build`
   - 코드 `src/pages/move-in/`
   - 일간 `utils/get-ilgan.ts`: `getIlgan(생일, 오늘)` → 주민 id, 또는 `not-exist` · `before-1900` · `future`
-  - 화면 `components/ride/`·`ride-reply/`(택시), `arrive/`(도착), `card/`(주민증·이웃). `move-in-container.tsx`가 view 맵으로 고른다
-  - 폼 값(해·월·일·네 글자)은 react-hook-form, 화면·단계·주민 id·포즈는 zustand `store/move-in-store.ts`. 도착·주민증은 `hooks/use-resident.ts`로 읽는다
+  - 화면 `components/ride/`·`ride-reply/`(택시), `arrive/`(도착), `card/`(주민증·이웃), `map/`(마을 지도). `move-in-container.tsx`가 view 맵으로 고른다
+  - 폼 값(해·월·일·네 글자)은 react-hook-form, 화면·단계·주민 id·포즈는 zustand `store/move-in-store.ts`. 도착·주민증·지도는 `hooks/use-resident.ts`로 읽는다
+  - 지도에서 고른 마을·고양이는 지도 안에만 있는 `store/map-store.ts`(들어갈 때마다 내 마을에서 시작)
   - 포즈 원본은 `design/characters/poses.json`을 `@design/*` 별칭으로 직접 읽는다(`constants/poses.ts`). 시안 데이터는 `constants/`(cats·pose-lines·first-pose·type-codes·bonds), 계산은 `utils/`(+ 테스트)
-  - 다음 할 일(지도) 설계 합의본은 `private/specs/2026-12-29-village-map-design.md`(git 밖)
+  - 다음 할 일(신청서) 설계 합의본은 `private/specs/2026-12-29-apply-form-design.md`(git 밖). 색·초점 링·버튼 공용화는 사용자 답을 받아 반영
 - 시안: `design/prototype/index.html`
   - 택시 대화 → 마을 도착 → 주민증 → 잘 맞는 이웃 → 마을 지도
   - "바로 쓰기" 누르면 신청서로 전환
@@ -43,7 +44,13 @@
   - 고양이 사진 alt 비움(옆 글자와 중복), 화면이 바뀔 때 제목에 초점을 주되 테두리는 숨김
   - 지도 그림은 내리기 단계에서, 포즈 그림은 도착 화면에서 미리 받음
   - 주민증 버튼 줄은 나타난 직후 300ms 클릭 무시("주민증 받기" 더블클릭이 "다시 하기"로 떨어짐)
+- 마을 지도는 시안 그대로. 시안과 다른 점
+  - 이름표에 ", 내 마을"·", 단짝 마을"을 스크린리더용으로 붙이고 꼬리표 글자는 숨김
+  - 초점 받은 이름표가 왼쪽 위 칩과 모바일 아래 판에 가리지 않게 스크롤 여백을 둠
+  - 대사는 고양이 이름과 함께 통째로 읽힘(aria-atomic)
+  - 유형이 없는 주민은 노을 언덕 마을에서 시작(`FALLBACK_SPOT`)
 - 성격유형 16개 순서(`TYPE_CODES`)는 지도 지역 순서. 지도 이름표 Tab 순서로 쓴다
+- 그림 경로는 `utils/get-pose-src.ts`에서 만든다(포즈·기본 자세·장면)
 - 디자인 토큰은 `src/index.css`의 `@theme`, 기본 글꼴·색·줄높이는 `src/app.tsx`의 `<main>` 클래스
   - 쉼표로 여러 개 잇는 drop-shadow 토큰은 `@theme inline`에 둔다(일반 `@theme`이면 Tailwind 4.3이 var() 하나로 감싸 무효)
 - 경로 별칭 `@design/*` → `design/*` (`tsconfig.app.json` paths + `vite.config.ts` `resolve.tsconfigPaths`)
@@ -54,8 +61,8 @@
 2. [x] 일간 계산 함수, 테스트 (`docs/product.md` 3절)
 3. [x] 택시 대화
 4. [x] 마을 도착, 주민증, 잘 맞는 이웃
-5. [ ] 마을 지도 (주민증 버튼 줄에 "마을 지도" 추가. 버튼이 세 개가 되면 버튼 컴포넌트로 뺀다)
-6. [ ] 신청서
+5. [x] 마을 지도
+6. [ ] 신청서 (택시 위 버튼 줄을 화면 밖으로 옮겨 "바로 쓰기" 토글. 택시에서 내릴 때도 신청서와 같은 검사)
 7. [ ] 이미지 저장, 공유 링크 (고양이 id, 성격유형만)
 8. [ ] 공개 전: 비슷한 캐릭터 검색, 생성 이미지 이용 조건, 대사 다듬기
 9. [ ] 2000-01-01 무오 만세력 대조 후 테스트에 추가
