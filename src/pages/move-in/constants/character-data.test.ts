@@ -32,6 +32,10 @@ describe('주민 데이터', () => {
     expect(WEBPS.has(`/public/img/${stem}/${file}.webp`)).toBe(true);
   });
 
+  it.each(STEM_IDS)('%s 의 기본 자세 webp 가 있다', (stem) => {
+    expect(WEBPS.has(`/public/img/lineup/${stem}.webp`)).toBe(true);
+  });
+
   it.each(posePairs((stem) => Object.keys(POSE_LINES[stem])))(
     '대사표의 $stem/$file 이 목록에 있다',
     ({ stem, file }) => {

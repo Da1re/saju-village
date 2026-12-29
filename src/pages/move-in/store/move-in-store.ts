@@ -2,7 +2,7 @@ import { RIDE_STEPS } from '../constants';
 import type { RideStep, StemId } from '../constants';
 import { createStore } from './create-store';
 
-export type MoveInView = 'ride' | 'arrive' | 'card';
+export type MoveInView = 'ride' | 'arrive' | 'card' | 'map';
 
 const initialState = {
   view: 'ride' as MoveInView,
@@ -23,6 +23,7 @@ type MoveInState = MoveInFields & {
   goTo: (step: RideStep) => void;
   getOff: (stem: StemId) => void;
   showCard: () => void;
+  showMap: () => void;
   changePose: (pose: string) => void;
   reset: () => void;
 };
@@ -40,6 +41,7 @@ export const { Provider: MoveInStoreProvider, useStore: useMoveInStore } =
     goTo: (step) => set({ stepIndex: RIDE_STEPS.indexOf(step), moved: true }),
     getOff: (stem) => set({ view: 'arrive', stem }),
     showCard: () => set({ view: 'card' }),
+    showMap: () => set({ view: 'map' }),
     changePose: (pose) => set({ pose }),
     // 다시 타기로 돌아온 greet 는 첫 버튼에 초점을 줘야 해서 moved 는 true 로 둔다
     reset: () => set({ ...initialState, moved: true }),
