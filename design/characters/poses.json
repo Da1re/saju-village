@@ -1,0 +1,292 @@
+{
+  "gap": {
+    "main": "acorn",
+    "poses": [
+      {
+        "file": "stretch",
+        "label": "기지개"
+      },
+      {
+        "file": "acorn",
+        "label": "도토리와 새"
+      },
+      {
+        "file": "umbrella",
+        "label": "나뭇잎 우산"
+      },
+      {
+        "file": "read",
+        "label": "책 읽기"
+      },
+      {
+        "file": "hug",
+        "label": "안아 줘"
+      },
+      {
+        "file": "rest",
+        "label": "풀밭에서 쉬기"
+      }
+    ]
+  },
+  "eul": {
+    "main": "dandelion",
+    "poses": [
+      {
+        "file": "dance",
+        "label": "꽃잎 춤"
+      },
+      {
+        "file": "water",
+        "label": "새싹 물 주기"
+      },
+      {
+        "file": "shy",
+        "label": "꽃 들고 수줍"
+      },
+      {
+        "file": "walk",
+        "label": "산책"
+      },
+      {
+        "file": "dandelion",
+        "label": "민들레"
+      },
+      {
+        "file": "bouquet",
+        "label": "꽃다발"
+      }
+    ]
+  },
+  "byeong": {
+    "main": "sunglasses",
+    "poses": [
+      {
+        "file": "wink",
+        "label": "윙크"
+      },
+      {
+        "file": "jump",
+        "label": "신나서 점프"
+      },
+      {
+        "file": "sunglasses",
+        "label": "선글라스"
+      },
+      {
+        "file": "run",
+        "label": "달리기"
+      },
+      {
+        "file": "heart",
+        "label": "하트 안기"
+      },
+      {
+        "file": "nap",
+        "label": "낮잠"
+      }
+    ]
+  },
+  "jeong": {
+    "main": "lantern",
+    "poses": [
+      {
+        "file": "sleepy",
+        "label": "나른하게 앉기"
+      },
+      {
+        "file": "candle",
+        "label": "작은 불 들기"
+      },
+      {
+        "file": "curious",
+        "label": "갸웃"
+      },
+      {
+        "file": "blanket",
+        "label": "담요"
+      },
+      {
+        "file": "startled",
+        "label": "휘청"
+      },
+      {
+        "file": "lantern",
+        "label": "등불"
+      }
+    ]
+  },
+  "mu": {
+    "main": "balance",
+    "poses": [
+      {
+        "file": "stand",
+        "label": "구름 옆에 서 있기"
+      },
+      {
+        "file": "rock",
+        "label": "바위에 기대기"
+      },
+      {
+        "file": "balance",
+        "label": "돌탑 이고 뚱"
+      },
+      {
+        "file": "hike",
+        "label": "등산"
+      },
+      {
+        "file": "back",
+        "label": "뒤돌아보기"
+      },
+      {
+        "file": "stone-heart",
+        "label": "돌 하트"
+      }
+    ]
+  },
+  "gi": {
+    "main": "plant",
+    "poses": [
+      {
+        "file": "sweet-potato",
+        "label": "군고구마"
+      },
+      {
+        "file": "fighting",
+        "label": "주먹 불끈"
+      },
+      {
+        "file": "pumpkin",
+        "label": "호박 안기"
+      },
+      {
+        "file": "tumble",
+        "label": "벌러덩"
+      },
+      {
+        "file": "tired",
+        "label": "땀 닦기"
+      },
+      {
+        "file": "plant",
+        "label": "새싹 심기"
+      }
+    ]
+  },
+  "gyeong": {
+    "main": "knight",
+    "poses": [
+      {
+        "file": "grumpy",
+        "label": "팔짱 끼고 뚱"
+      },
+      {
+        "file": "bell",
+        "label": "방울 만지기"
+      },
+      {
+        "file": "knight",
+        "label": "숟가락 기사"
+      },
+      {
+        "file": "sit",
+        "label": "얌전히 앉기"
+      },
+      {
+        "file": "panic",
+        "label": "화들짝"
+      },
+      {
+        "file": "happy",
+        "label": "꼬리 살랑"
+      }
+    ]
+  },
+  "sin": {
+    "main": "treasure",
+    "poses": [
+      {
+        "file": "sit",
+        "label": "앉기"
+      },
+      {
+        "file": "gem",
+        "label": "보석 발견"
+      },
+      {
+        "file": "float",
+        "label": "둥둥 떠 있기"
+      },
+      {
+        "file": "mirror",
+        "label": "거울 보기"
+      },
+      {
+        "file": "wink",
+        "label": "윙크"
+      },
+      {
+        "file": "treasure",
+        "label": "보물 지키기"
+      }
+    ]
+  },
+  "im": {
+    "main": "surf",
+    "poses": [
+      {
+        "file": "float",
+        "label": "물에 둥둥"
+      },
+      {
+        "file": "swim",
+        "label": "헤엄치기"
+      },
+      {
+        "file": "shell",
+        "label": "소라 듣기"
+      },
+      {
+        "file": "bubble",
+        "label": "비눗방울"
+      },
+      {
+        "file": "surf",
+        "label": "파도타기"
+      },
+      {
+        "file": "lounge",
+        "label": "늘어지기"
+      }
+    ]
+  },
+  "gye": {
+    "main": "grumpy",
+    "poses": [
+      {
+        "file": "happy",
+        "label": "신남"
+      },
+      {
+        "file": "sleep",
+        "label": "잠"
+      },
+      {
+        "file": "surprised",
+        "label": "깜짝"
+      },
+      {
+        "file": "shy",
+        "label": "부끄러움"
+      },
+      {
+        "file": "grumpy",
+        "label": "삐짐"
+      },
+      {
+        "file": "wave",
+        "label": "인사"
+      }
+    ]
+  }
+}
