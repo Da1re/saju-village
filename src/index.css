@@ -1,1 +1,66 @@
+/* 원격 @import 는 다른 규칙보다 앞에 있어야 브라우저가 무시하지 않는다. 방문자 IP 는 구글로 가지만 생일은 가지 않는다 */
+@import url('https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@700;800&display=swap');
 @import 'tailwindcss';
+
+@theme {
+  --color-ink: #3b2a1e;
+  --color-line: #3b2a1e;
+  --color-soft: #8a705a;
+  --color-cream: #fffdf5;
+  --color-paper: #fffdf7;
+  --color-sun: #f8cb52;
+  --color-red: #c9402f;
+  --color-red-dark: #b83c2f;
+  --color-rule: #e2d3bd;
+  --color-check: #f6b0b6;
+  --color-bubble: #fff1c2;
+  --color-bubble-hover: #ffdf85;
+  --color-error: #b8321f;
+  --color-hint: #c9b99f;
+  --color-cab: #2c2a2b;
+  --color-focus: #2f6fd6;
+
+  --font-game: 'Nanum Gothic', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  /* 시안은 글자 크기와 상관없이 줄높이 1.6 을 쓴다. text-base·text-lg 가 기본 줄높이로 덮어쓰지 않게 맞춘다 */
+  --leading-game: 1.6;
+  --text-base--line-height: 1.6;
+  --text-lg--line-height: 1.6;
+
+  --radius-button: 14px;
+
+  --shadow-cab: 0 0 60px #58422f55;
+
+  --animate-road: road 70s linear infinite;
+  --animate-bump: bump 2.2s infinite;
+
+  @keyframes road {
+    to {
+      transform: translateX(-66.666%);
+    }
+  }
+
+  @keyframes bump {
+    0%,
+    82%,
+    100% {
+      transform: none;
+    }
+    87% {
+      transform: translateY(-0.5%);
+    }
+    93% {
+      transform: translateY(0.25%);
+    }
+  }
+}
+
+@layer base {
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+}
