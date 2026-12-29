@@ -6,14 +6,16 @@
 ## 1. 지금
 
 - 기획, 그림, 시안 완료
-- 앱 뼈대, 일간 계산, 택시 대화, 마을 도착·주민증·잘 맞는 이웃, 마을 지도 완료 (main)
-- 신청서 완료. 브랜치 `feat/apply-form-v1-dalre`
+- 앱 뼈대, 일간 계산, 택시 대화, 마을 도착·주민증·잘 맞는 이웃, 마을 지도, 신청서 완료 (main)
+- 이미지 저장·공유 링크 완료. 브랜치 `feat/save-share-v1-dalre`
   - 실행 `pnpm dev`, 검사 `pnpm typecheck` · `pnpm lint` · `pnpm test` · `pnpm build`
   - 코드 `src/pages/move-in/`
   - 일간 `utils/get-ilgan.ts`: `getIlgan(생일, 오늘)` → 주민 id, 또는 `not-exist` · `before-1900` · `future`
   - 화면 `components/ride/`·`ride-reply/`(택시), `apply/`(신청서), `arrive/`(도착), `card/`(주민증·이웃), `map/`(마을 지도). `move-in-container.tsx`가 view 맵으로 고르고, 택시·신청서일 때 위쪽 버튼 줄(`move-in-bar/`)을 화면 앞에 그린다
   - 칩 버튼은 `shared/chip-button.tsx`(이전·토글·주민증 보기)
-  - 폼 값(해·월·일·네 글자)은 react-hook-form 하나를 택시와 신청서가 함께 쓴다. 화면·단계·고른 길(mode)·주민 id·포즈는 zustand `store/move-in-store.ts`. 도착·주민증·지도는 `hooks/use-resident.ts`로 읽는다
+  - 주민증 버튼 줄은 `card/actions/`(내 주민증 다섯 개·친구 주민증 세 개, 토스트). 저장·공유는 `card/share/`, 공유 카드 그리기는 `card/share/draw/`(1080×1350 캔버스)
+  - 공유 링크 `?cat=<주민 id>&type=<성격유형>`. `hooks/use-shared-start.ts`가 첫 렌더에 한 번 읽어 스토어 초기값(친구 주민증)으로 넣는다. "나도 이사 가기"·"다시 하기"는 쿼리를 지운다
+  - 폼 값(해·월·일·네 글자)은 react-hook-form 하나를 택시와 신청서가 함께 쓴다. 화면·단계·고른 길(mode)·주민 id·포즈는 zustand `store/move-in-store.ts`. 도착·주민증·지도는 `hooks/use-resident.ts`(고양이·유형만)로 읽는다. 생일은 "태어난 날" 줄만 `card/use-birth.ts`로 읽는다
   - 검사는 `utils/check-answers.ts`(해 → 날짜 → 유형). 신청서 제출과 택시 내리기가 함께 쓴다
   - 지도에서 고른 마을·고양이는 지도 안에만 있는 `store/map-store.ts`(들어갈 때마다 내 마을에서 시작)
   - 포즈 원본은 `design/characters/poses.json`을 `@design/*` 별칭으로 직접 읽는다(`constants/poses.ts`). 시안 데이터는 `constants/`(cats·pose-lines·first-pose·type-codes·bonds), 계산은 `utils/`(+ 테스트)
@@ -56,11 +58,17 @@
   - 오류 문단을 늘 렌더하고, 오류 난 칸에 aria-invalid
   - 안 고른 글자 색은 soft(시안 색은 대비 부족), placeholder는 택시와 같은 hint
   - 택시에서 내릴 때도 신청서와 같은 검사. 성격유형이 일부만 있으면 빈 질문으로 돌려보내고 문구는 띄우지 않음
+- 이미지 저장·공유는 시안이 없어 이렇게 정함
+  - 저장 이미지는 공유용 카드를 캔버스로 따로 그림. 생일·일진은 넣지 않음
+  - 손가락 화면이고 공유창이 있으면 공유창, 아니면 링크 복사·이미지 내려받기 + 토스트
+  - 링크로 연 사람은 생일 줄 없는 친구 주민증 + "나도 이사 가기". 지도 꼬리표는 "친구"
+  - 이미지는 주민증이 뜰 때·포즈를 바꿀 때 미리 만들어 둔다(아이폰은 기다린 뒤 공유창을 열면 거부)
+  - 캔버스는 클래스에서 쓰이는 색 토큰만 읽을 수 있다(Tailwind가 쓰인 토큰만 `:root`에 내보냄). 종이 그림자는 그리기 코드에 값을 둔다
 - 성격유형 16개 순서(`TYPE_CODES`)는 지도 지역 순서. 지도 이름표 Tab 순서로 쓴다
 - 그림 경로는 `utils/get-pose-src.ts`에서 만든다(포즈·기본 자세·장면)
 - 디자인 토큰은 `src/index.css`의 `@theme`, 기본 글꼴·색·줄높이는 `src/app.tsx`의 `<main>` 클래스
   - 쉼표로 여러 개 잇는 drop-shadow 토큰은 `@theme inline`에 둔다(일반 `@theme`이면 Tailwind 4.3이 var() 하나로 감싸 무효)
-- 경로 별칭 `@design/*` → `design/*` (`tsconfig.app.json` paths + `vite.config.ts` `resolve.tsconfigPaths`)
+- 경로 별칭 `@design/*` → `design/*`, `@/*` → `src/*` (`tsconfig.app.json` paths + `vite.config.ts` `resolve.tsconfigPaths`). `@/*`는 세 단계 이상 올라가는 import에만 쓴다
 
 ## 3. 할 일
 
@@ -70,8 +78,8 @@
 4. [x] 마을 도착, 주민증, 잘 맞는 이웃
 5. [x] 마을 지도
 6. [x] 신청서
-7. [ ] 이미지 저장, 공유 링크 (고양이 id, 성격유형만)
-8. [ ] 공개 전: 비슷한 캐릭터 검색, 생성 이미지 이용 조건, 대사 다듬기. 후보: 같은 오류로 다시 내면 스크린리더가 다시 읽지 않음(택시·신청서), 지도 이름표 roving tabindex, VoiceOver·iOS 실기기 확인
+7. [x] 이미지 저장, 공유 링크 (고양이 id, 성격유형만)
+8. [ ] 공개 전: 비슷한 캐릭터 검색, 생성 이미지 이용 조건, 대사 다듬기. 후보: 같은 오류로 다시 내면 스크린리더가 다시 읽지 않음(택시·신청서), 지도 이름표 roving tabindex, VoiceOver·iOS 실기기 확인. 저장·공유 후보: 앱 안 브라우저(카카오톡 등) 저장·공유, iOS 공유창에서 "이미지 저장"이 빠지거나 공유 promise가 끝나지 않는 문제(WebKit 255544, https 배포본에서 실기기로), 320px에서 토스트가 아래 버튼 줄을 가림, iOS에서 "이미지를 내려받았어요"가 실제 받기 전에 뜰 수 있음, 그림 불러오기 시간 제한
 9. [ ] 2000-01-01 무오 만세력 대조 후 테스트에 추가
 
 ## 4. 그림
