@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>사주 마을 첫 화면</title>
+<meta name="claude:search" content="택시 기사님 고양이와 대화하며 생일과 성격 질문에 답하면 사주의 일간에 맞는 고양이와 내가 살 마을이 정해지고 주민증이 나오는 시안. 주민증에는 제일 잘 맞는 이웃 고양이도 나오고, 섬 지도에서 마을 열여섯 곳을 눌러 볼 수 있다. 대화 대신 입주 신청서로 바로 쓸 수도 있다. 그림책 같은 택시 안 장면과 섬 지도, 파스텔 체크무늬 위의 카드로 되어 있고, 사진을 누르면 고양이 포즈와 대사가 바뀐다. 사주 캐릭터 테스트, 생일 고양이.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Nanum+Gothic:wght@700;800&display=swap">
+<style>
+/* 종이와 체크무늬가 주인공이라 밝은 색 하나로 고정한다. 선 색은 고양이 외곽선 색에 맞춘다 */
+:root{color-scheme:light;--check:#f6b0b6;--photo:#fff;--ink:#3b2a1e;--soft:#8a705a;--paper:#fffdf7;--red:#c9402f;--rule:#e2d3bd;--line:#3b2a1e;--cream:#fffdf5;--sun:#f8cb52;--game:'Nanum Gothic','Apple SD Gothic Neo','Malgun Gothic',sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:700 16px/1.6 'Nanum Gothic','Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;overflow-x:clip;
+ background:linear-gradient(90deg,color-mix(in srgb,var(--check) 48%,transparent) 50%,transparent 50%) 0 0/44px 44px fixed,linear-gradient(color-mix(in srgb,var(--check) 48%,transparent) 50%,transparent 50%) 0 0/44px 44px fixed,#fff}
+h1,h2,p,dl,dd,ul{margin:0;padding:0}
+.hand{font-family:'Gaegu','Apple SD Gothic Neo',sans-serif;font-weight:700;line-height:1.3}
+button{cursor:pointer;border:0;padding:0;background:none;color:inherit;font:inherit}
+:focus-visible{outline:3px solid #2f6fd6;outline-offset:3px}
+[hidden]{display:none!important}
+.paper{position:relative;background:var(--cream);border:3px solid var(--line);border-radius:28px;box-shadow:0 14px 30px #58422f33}
+h1,h2,b,legend{font-weight:800}
+main{min-height:100%;display:grid;place-items:center;padding:24px 16px 36px}
+[data-view=ride] main,[data-view=arrive] main,[data-view=map] main{place-items:stretch;padding:0}
+.chip{min-height:44px;padding:0 16px;border:3px solid var(--line);border-radius:22px;background:var(--cream);font:800 16px var(--game);color:var(--line)}
+.chip:hover{background:#fff}
+.sticker{display:block;width:100%;height:auto;filter:drop-shadow(3px 0 #fff) drop-shadow(-3px 0 #fff) drop-shadow(0 3px #fff) drop-shadow(0 -3px #fff) drop-shadow(0 8px 10px #58422f55)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+#bar{position:fixed;z-index:5;top:14px;left:50%;transform:translateX(-50%);width:min(100%,max(56.25vh,360px));padding:0 14px;display:flex;justify-content:space-between;pointer-events:none}
+#bar button{pointer-events:auto}#toggle{margin-left:auto}
+#cab{position:relative;overflow:hidden;width:min(100%,max(56.25vh,360px));height:max(100vh,640px);margin-inline:auto;background:#2c2a2b;font-family:var(--game)}
+#scene{position:absolute;top:0;left:44%;height:100%;aspect-ratio:9/16;transform:translateX(-44%)}
+#road{position:absolute;top:16.5%;left:0;height:36%;display:flex;animation:road 70s linear infinite}
+#road img{height:100%;width:auto;display:block;margin-right:-1px}#road img:nth-child(2){transform:scaleX(-1)}
+#car{position:absolute;inset:0;animation:bump 2.2s infinite}
+#car img{position:absolute;inset:0;width:100%;height:100%;display:block}
+#car #talk{inset:auto;left:31.08%;top:31.62%;width:23.81%;height:11.9%;opacity:0}#car #talk.open{opacity:1}
+@keyframes road{to{transform:translateX(-66.666%)}}
+@keyframes bump{0%,82%,100%{transform:none}87%{transform:translateY(-.5%)}93%{transform:translateY(.25%)}}
+#panel{position:absolute;inset:auto 12px 16px;display:flex;flex-direction:column;color:var(--line)}
+#box{position:relative;order:2;min-height:168px;padding:32px 22px 20px;border:3px solid var(--line);border-radius:30px;background:var(--cream);cursor:pointer}
+.tag{position:absolute;left:18px;top:-20px;padding:4px 18px 5px;border:3px solid var(--line);border-radius:20px;background:var(--sun);font-weight:800;font-size:16px}
+#say{font-size:20px;font-weight:700;line-height:1.6;white-space:pre-line}
+#oops{color:#b8321f;font-weight:700;font-size:16px;margin-top:4px}
+#reply{order:1;align-self:flex-end;position:relative;z-index:1;margin:0 8px -12px 0;min-width:190px;max-width:84%;padding:8px;border:3px solid var(--line);border-radius:22px;background:#fff1c2;display:grid;gap:2px}
+#reply .pick{min-height:46px;padding:4px 16px 4px 34px;border-radius:14px;font-size:18px;font-weight:800;text-align:left;position:relative}
+#reply .pick::before{content:'';position:absolute;left:13px;top:50%;margin-top:-6px;border:6px solid transparent;border-left:9px solid var(--line);opacity:.25}
+#reply .pick:hover,#reply .pick:focus-visible{background:#ffdf85}#reply .pick:hover::before,#reply .pick:focus-visible::before{opacity:1}
+#reply .go{margin:4px 0 0;height:48px;min-width:170px;border-radius:14px;font:800 18px var(--game)}
+.ask{display:flex;align-items:center;justify-content:center;gap:10px;padding:6px 10px;font-weight:800;font-size:18px}.ask label{display:flex;align-items:center;gap:5px}
+.ask input{width:92px;height:46px;border:3px solid var(--line);border-radius:14px;background:#fff;color:var(--line);font:800 21px var(--game);text-align:center;padding:0}
+.ask label input{width:62px}.ask input::placeholder{color:#c9b99f}
+@media(min-width:700px){#cab{box-shadow:0 0 60px #58422f55}}
+</style>
+<nav id="bar"><button id="prev" class="chip" hidden>이전</button><button id="toggle" class="chip"></button></nav>
+<section id="ride" hidden>
+  <div id="cab">
+    <div id="scene" aria-hidden="true">
+      <div id="road"><img src="img/scene/outside.webp" width="1680" height="720" alt=""><img src="img/scene/outside.webp" width="1680" height="720" alt=""><img src="img/scene/outside.webp" width="1680" height="720" alt=""></div>
+      <div id="car"><img src="img/scene/taxi.webp" width="1080" height="1920" alt=""><img id="talk" src="img/scene/talk.webp" width="257" height="229" alt=""></div>
+    </div>
+    <div id="panel">
+      <div id="box"><div class="tag">기사님</div><p id="say"></p><p id="oops" role="alert" hidden></p></div>
+      <form id="reply" novalidate></form>
+    </div>
+  </div>
+</section>
+
+<style>
+#start{width:min(100%,440px);padding-top:36px}
+#peek{display:flex;justify-content:center;margin-bottom:-17%;padding-inline:3%}
+#peek img{width:36%;height:auto;margin-inline:-1.4%;display:block}
+#peek img:nth-child(2){transform:translateY(-7%)}
+#form{padding:26px 24px 24px}
+#form h1{font-size:26px;line-height:1.25;text-align:center}
+#form>p{text-align:center;color:var(--soft);font-size:16px;margin-top:4px}
+fieldset{border:0;margin:20px 0 0;padding:16px 0 0;border-top:1.5px dashed var(--rule)}
+legend{float:left;width:100%;margin-bottom:8px}legend+*{clear:both}
+legend span{font-weight:700;color:var(--soft);font-size:15px}
+.date{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:12px}
+.date label{display:flex;align-items:baseline;gap:5px}
+.date input{width:100%;height:46px;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:none;color:#2f55a8;font:700 28px 'Gaegu',sans-serif;text-align:center;padding:0}
+.date input::placeholder{color:#cdbda6}
+.date input:focus{outline:0;border-color:#2f55a8;background:#2f55a80d}
+.type{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pair{display:flex;justify-content:center;border-radius:14px;background:#f7efe1}
+.pair button{position:relative;flex:1;height:52px;font-size:20px;font-weight:800;color:#a18a72}
+.pair button::after{content:'';position:absolute;left:50%;top:50%;width:36px;height:36px;margin:-18px;border:3px solid transparent;border-radius:48% 52% 46% 54%/54% 47% 53% 46%;transform:rotate(-9deg)}
+.pair button[aria-pressed=true]{color:var(--ink)}.pair button[aria-pressed=true]::after{border-color:#2f55a8}
+#err{color:var(--red);margin-top:14px;text-align:center}
+.go{width:100%;height:56px;margin-top:20px;border:3px solid var(--line);border-radius:18px;background:var(--red);color:#fff;font-size:19px;font-weight:800}
+.go:hover{background:#b83c2f}.go:active{transform:translateY(2px)}
+small{display:block;font-size:14px;line-height:1.55;color:var(--soft)}
+#form small{text-align:center;margin-top:12px}
+</style>
+<section id="start" hidden>
+  <div id="peek" aria-hidden="true"></div>
+  <form id="form" class="paper" novalidate>
+    <h1>사주 마을 입주 신청서</h1>
+    <p>쓰고 나면 내 고양이가 정해져요</p>
+    <fieldset>
+      <legend>태어난 날 <span>양력</span></legend>
+      <div class="date">
+        <label><input id="y" inputmode="numeric" maxlength="4" placeholder="1998" autocomplete="off">년</label>
+        <label><input id="m" inputmode="numeric" maxlength="2" placeholder="3" autocomplete="off">월</label>
+        <label><input id="d" inputmode="numeric" maxlength="2" placeholder="14" autocomplete="off">일</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>성격유형 <span>모르면 비워 두세요</span></legend>
+      <div class="type" id="type"></div>
+    </fieldset>
+    <p id="err" role="alert" hidden></p>
+    <button class="go">신청서 내기</button>
+    <small>쓴 내용은 이 화면 밖으로 나가지 않아요.</small>
+  </form>
+</section>
+
+<style>
+#arrive{position:relative;height:max(100vh,620px);overflow:hidden;font-family:var(--game);color:var(--line)}
+/* 지도 전체에서 내 마을로 다가간다. 가장자리 마을도 빈 곳이 보이지 않게 가둔다 */
+#zoom{--k:2.3;position:absolute;inset:0;overflow:hidden;background:#8ccbe3}
+#zoom img{position:absolute;left:0;top:0;width:100vmax;height:100vmax;max-width:none;transform-origin:0 0;transform:translate(clamp(100vw - var(--k)*100vmax,50vw - var(--x)*var(--k)*100vmax,0px),clamp(100vh - var(--k)*100vmax,56vh - var(--y)*var(--k)*100vmax,0px)) scale(var(--k));animation:fly 1.9s cubic-bezier(.6,0,.2,1)}
+@keyframes fly{from{transform:translate(calc(50vw - 50vmax),calc(50vh - 50vmax)) scale(1)}}
+#land{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:8px;padding:22px 14px 18px}
+.board{width:min(100%,440px);padding:12px 20px 16px;border:3px solid var(--line);border-radius:28px;background:var(--cream);text-align:center;animation:board .4s 1.5s both}
+@keyframes board{from{opacity:0;transform:translateY(-14px)}}
+.board p{font-weight:800;font-size:18px}
+.board h1{font:800 clamp(28px,8vw,36px)/1.25 var(--game)}
+#hello{width:min(76vw,44vh,380px);min-width:220px;margin-top:auto;animation:hello .7s 1.7s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes hello{from{transform:translateY(30%) scale(0)}60%{transform:translateY(-4%) scale(1.05,.96)}}
+#land .go{margin-top:10px;font-family:var(--game);font-weight:800}
+</style>
+<section id="arrive" hidden>
+  <div id="zoom" aria-hidden="true"><img src="img/scene/map.webp" width="2048" height="2048" alt=""></div>
+  <div id="land">
+    <div class="board"><p>짜잔!</p><h1 id="village"></h1></div>
+    <div id="hello"><img id="friend" class="sticker" width="640" height="640" alt=""></div>
+    <div class="board"><p id="met"></p><button class="go" id="toCard">주민증 받기</button></div>
+  </div>
+</section>
+
+<style>
+#map{height:max(100vh,600px);display:flex;flex-direction:column;background:#8ccbe3;font-family:var(--game);color:var(--line)}
+#pan{flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
+#sheet{margin-bottom:26px;position:relative;width:max(100%,740px);aspect-ratio:1}
+#sheet>img{width:100%;height:100%;display:block}
+#back{position:fixed;z-index:4;top:14px;left:14px}
+.spot{position:absolute;transform:translate(-50%,-50%);z-index:1}
+.spot::after{content:'';position:absolute;inset:-9px -4px}
+.spot b{display:block;white-space:nowrap;padding:2px 10px 3px;border:2.5px solid var(--line);border-radius:13px;background:var(--cream);font-weight:800;font-size:14px}
+.spot:hover b{background:#fff}.spot[aria-pressed=true]{z-index:3}.spot[aria-pressed=true] b{background:var(--line);color:#fff}
+.spot img{position:absolute;left:50%;bottom:86%;width:62px;height:auto;margin-left:-31px;filter:drop-shadow(1.5px 0 #fff) drop-shadow(-1.5px 0 #fff) drop-shadow(0 1.5px #fff) drop-shadow(0 -1.5px #fff)}
+.spot i{position:absolute;left:calc(50% + 22px);bottom:calc(86% + 44px);padding:1px 8px 2px;border:2.5px solid var(--line);border-radius:11px;font:800 13px var(--game);white-space:nowrap}
+.mine,.mate{z-index:2}.mine i{background:var(--sun)}.mate i{background:#f9a9b4}
+#info{padding:16px 0 16px;border-top:3px solid var(--line);border-radius:28px 28px 0 0;margin-top:-26px;position:relative;z-index:4;background:var(--cream)}
+#info>*{padding-inline:20px}
+#info h1{font:800 23px/1.3 var(--game)}#info h1 span{font-size:16px;color:var(--soft);margin-left:6px}
+#info p{font-weight:700;font-size:16px}
+#folk{position:relative;display:flex;gap:8px;overflow-x:auto;padding-block:12px 8px;scrollbar-width:none}
+#folk button{flex:none;width:68px;height:68px;border:2.5px solid #d9c8ae;border-radius:18px;overflow:hidden}
+#folk [aria-pressed=true]{border-color:var(--line)}
+#folk img{width:100%;height:100%;display:block}
+#folkSay{min-height:3.2em}#folkSay b{font-weight:800;margin-right:4px}
+@media(min-width:900px){#map{flex-direction:row}#pan{display:grid;place-items:center}#sheet{width:min(100%,100vh);min-width:640px}#info{width:360px;margin:0;border:0;border-left:3px solid var(--line);border-radius:0;padding-top:28px}#folk{flex-wrap:wrap}#folk button{width:56px;height:56px}}
+</style>
+<section id="map" hidden>
+  <button id="back" class="chip">주민증 보기</button>
+  <div id="pan"><div id="sheet"><img src="img/scene/map.webp" width="2048" height="2048" alt="네 지역에 마을 열여섯 곳이 있는 섬 지도"><div id="spots"></div></div></div>
+  <div id="info">
+    <h1><b id="town"></b><span id="townType"></span></h1>
+    <p id="townSay"></p>
+    <div id="folk"></div>
+    <p id="folkSay" aria-live="polite"></p>
+  </div>
+</section>
+
+<style>
+#home{width:min(100%,430px)}
+#card{padding:20px;animation:up .5s cubic-bezier(.2,1.1,.4,1)}
+@keyframes up{from{transform:translateY(50px) rotate(-2deg);opacity:0}}
+#card header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:0 4px 12px;font-weight:800;font-size:18px}
+#card header #no{color:var(--soft);font-weight:700;font-size:15px}
+#shot{position:relative}
+#cat{display:block;width:100%;aspect-ratio:1;border:3px solid var(--line);border-radius:20px;background:var(--photo);overflow:hidden}
+#cat img{width:100%;height:100%;display:block;transform-origin:50% 95%}
+#cat img.swap{animation:swap .35s}
+@keyframes swap{40%{transform:scale(1.06,.92)}}
+#stamp{position:absolute;right:-6px;bottom:-26px;width:92px;height:92px;display:grid;place-content:center;text-align:center;border:3px solid var(--red);border-radius:50%;outline:1.5px solid var(--red);outline-offset:-8px;color:var(--red);font-weight:700;font-size:18px;line-height:1.2;transform:rotate(-14deg);background:var(--paper);pointer-events:none;animation:stamp .3s .55s both cubic-bezier(.3,0,.2,1)}
+@keyframes stamp{from{transform:rotate(-14deg) scale(2.4);opacity:0}}
+#who{padding:18px 4px 0}
+#who h1{font-size:28px;line-height:1.2}
+#who h1 span{display:block;font-size:18px;font-weight:700;padding-right:92px}
+#line{font-size:25px;color:#2f55a8;margin:8px 0 14px;min-height:2.6em}
+#facts{display:grid;gap:0;padding:0 4px}
+#facts div{display:grid;grid-template-columns:84px 1fr;align-items:baseline;border-top:1.5px dashed var(--rule);padding:8px 0}
+#facts dt{color:var(--soft);font-size:15px}
+#habits{list-style:none}
+#mate{border-top:1.5px dashed var(--rule);padding:14px 4px 16px;display:grid;grid-template-columns:104px 1fr;gap:4px 16px;align-items:center}
+#mate h2{grid-column:1/-1;font-size:18px;margin-bottom:6px}
+#mate img{width:104px;height:104px;border:3px solid var(--line);border-radius:18px;display:block}
+#mate b{display:block;font-size:21px;line-height:1.3}#mate span{display:block;font-size:16px;line-height:1.4}
+#bond{grid-column:1/-1;margin-top:8px}
+#card small{padding:10px 4px 0;border-top:1.5px dashed var(--rule)}
+.acts{display:flex;gap:10px;margin-top:18px}
+.acts button{flex:1;height:52px;border:3px solid var(--line);border-radius:26px;background:var(--cream);font-weight:800}
+.acts button:hover{background:#fff}
+@media(min-width:800px){#home{width:min(100%,860px)}#card{padding:28px;display:grid;grid-template-columns:400px 1fr;column-gap:36px;grid-template-rows:auto auto auto 1fr auto}#card header{grid-column:1/-1}#shot{grid-area:2/1/4/2;align-self:start}#who{grid-area:2/2/3/3;padding-top:0}#facts{grid-area:3/2/5/3;align-self:start}#mate{grid-area:4/1/6/2;border:0;padding:22px 0 0}#card small{grid-area:5/2/6/3;align-self:end}#line{min-height:2.6em}.acts{width:400px;margin-inline:auto}}
+</style>
+<section id="home" hidden>
+  <article id="card" class="paper">
+    <header><span id="where"></span><span id="no"></span></header>
+    <div id="shot">
+      <button id="cat" aria-label="다음 포즈 보기"><img id="pic" width="640" height="640" alt=""></button>
+      <div id="stamp">입주<br>확인</div>
+    </div>
+    <div id="who">
+      <h1><span id="adj"></span><b id="name"></b></h1>
+      <p id="line" class="hand" aria-live="polite"></p>
+    </div>
+    <dl id="facts">
+      <div><dt>태어난 날</dt><dd id="born"></dd></div>
+      <div><dt>타고난 것</dt><dd id="about"></dd></div>
+      <div id="habitRow"><dt id="kind"></dt><dd><ul id="habits"></ul></dd></div>
+    </dl>
+    <section id="mate">
+      <h2>제일 잘 맞는 이웃</h2>
+      <img id="mateImg" width="640" height="640" alt="">
+      <div><span id="mateAdj"></span><b id="mateName"></b><span id="mateHome"></span></div>
+      <p id="bond"></p>
+    </section>
+    <small>재미로 보는 결과예요. 밤 11시 넘어 태어났다면 다음 날 생일로 보는 방식도 있어요.</small>
+  </article>
+  <div class="acts"><button id="pose">다른 포즈</button><button id="toMap">마을 지도</button><button id="again">다시 하기</button></div>
+</section>
+</main>
+
+<script src="cats.js"></script>
+<script src="ride.js"></script>
+<script src="match.js"></script>
+<script src="map.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
