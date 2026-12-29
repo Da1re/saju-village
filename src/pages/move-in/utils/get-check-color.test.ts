@@ -2,8 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { getCheckColor } from './get-check-color';
 
 describe('getCheckColor', () => {
-  it('택시·도착은 기본 분홍', () => {
+  it('택시·신청서·도착은 기본 분홍', () => {
     expect(getCheckColor('ride', 'gap')).toBe('var(--color-check)');
+    expect(getCheckColor('apply', 'gap')).toBe('var(--color-check)');
     expect(getCheckColor('arrive', 'gap')).toBe('var(--color-check)');
   });
 
