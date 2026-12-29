@@ -1,3 +1,7 @@
 export * from './calendar-date';
+export * from './cat-profile';
 export * from './ilgan-result';
 export * from './move-in-form';
+export * from './pose-set';
+export * from './resident';
+export * from './type-profile';

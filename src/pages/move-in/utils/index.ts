@@ -1,7 +1,17 @@
+export { formatBirth } from './format-birth';
+export { getBondLine } from './get-bond-line';
+export { getCheckColor } from './get-check-color';
+export { getFirstPose } from './get-first-pose';
 export { getIlgan } from './get-ilgan';
+export { getMateStem } from './get-mate-stem';
+export { getMateType } from './get-mate-type';
+export { getNextPose } from './get-next-pose';
+export { getPoseSrc } from './get-pose-src';
 export { getRideLine } from './get-ride-line';
 export { getStepError } from './get-step-error';
 export { getToday } from './get-today';
+export { getTypeCode } from './get-type-code';
+export { getTypeProfile } from './get-type-profile';
 export { toCalendarDate } from './to-calendar-date';
 export { toDigits } from './to-digits';
 export { toTypeCode } from './to-type-code';
