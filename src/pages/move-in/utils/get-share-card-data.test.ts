@@ -13,7 +13,7 @@ describe('getShareCardData', () => {
       type: 'ENFP',
       adjective: '벌써 신이 난',
       name: '나무 고양이',
-      line: '머리에 새가 살아. 방 뺄 생각은 없대, 쑥쑥.',
+      line: '머리에 새가 살아. 방 뺄 생각은 없대, 쭈욱.',
       checkColor: CATS.gap.check,
       photoColor: CATS.gap.photo,
       poseSrc: '/img/gap/acorn.webp',
