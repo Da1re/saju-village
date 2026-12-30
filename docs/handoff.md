@@ -1,6 +1,6 @@
 # 진행 상황
 
-마지막 갱신: 2026-12-29 (작업 끝날 때마다 덮어쓰기)
+마지막 갱신: 2026-12-30 (작업 끝날 때마다 덮어쓰기)
 읽는 순서: `CLAUDE.md` → 이 파일 → `docs/product.md`
 
 ## 1. 지금
@@ -8,7 +8,8 @@
 - 기획, 그림, 시안 완료
 - 앱 뼈대, 일간 계산, 택시 대화, 마을 도착·주민증·잘 맞는 이웃, 마을 지도, 신청서 완료 (main)
 - 이미지 저장·공유 링크 완료 (main)
-- 2000-01-01 무오 만세력 대조, 테스트 추가. 브랜치 `chore/manse-check-v1-dalre`
+- 2000-01-01 무오 만세력 대조, 테스트 추가 (main)
+- 장면 그림(택시·풍경·지도) 오른쪽 아래 별 표시 지움. 브랜치 `chore/remove-mark-v1-dalre`
   - 실행 `pnpm dev`, 검사 `pnpm typecheck` · `pnpm lint` · `pnpm test` · `pnpm build`
   - 코드 `src/pages/move-in/`
   - 일간 `utils/get-ilgan.ts`: `getIlgan(생일, 오늘)` → 주민 id, 또는 `not-exist` · `before-1900` · `future`
@@ -80,7 +81,7 @@
 5. [x] 마을 지도
 6. [x] 신청서
 7. [x] 이미지 저장, 공유 링크 (고양이 id, 성격유형만)
-8. [ ] 공개 전: 비슷한 캐릭터 검색, 생성 이미지 이용 조건, 대사 다듬기. 후보: 같은 오류로 다시 내면 스크린리더가 다시 읽지 않음(택시·신청서), 지도 이름표 roving tabindex, VoiceOver·iOS 실기기 확인. 저장·공유 후보: 앱 안 브라우저(카카오톡 등) 저장·공유, iOS 공유창에서 "이미지 저장"이 빠지거나 공유 promise가 끝나지 않는 문제(WebKit 255544, https 배포본에서 실기기로), 320px에서 토스트가 아래 버튼 줄을 가림, iOS에서 "이미지를 내려받았어요"가 실제 받기 전에 뜰 수 있음, 그림 불러오기 시간 제한
+8. [ ] 공개 전: 대사 다듬기. 생성 이미지 이용 조건은 확인함(Google 생성형 AI 금지 사용 정책은 사람이 만든 것처럼 속이는 것만 금지). 「AI로 만든 그림」 안내는 화면에 넣지 않고 나중에 이용약관에 적는다. 비슷한 캐릭터 검색은 끝남(글 검색 기준 겹치는 캐릭터 없음. 보석 고양이는 포켓몬 에스피온과 연보라 털·이마 보석이 겹치지만 보석 색·꼬리·화풍이 달라 그대로 둠. 역이미지 검색은 하지 않음). 후보: 같은 오류로 다시 내면 스크린리더가 다시 읽지 않음(택시·신청서), 지도 이름표 roving tabindex, VoiceOver·iOS 실기기 확인. 저장·공유 후보: 앱 안 브라우저(카카오톡 등) 저장·공유, iOS 공유창에서 "이미지 저장"이 빠지거나 공유 promise가 끝나지 않는 문제(WebKit 255544, https 배포본에서 실기기로), 320px에서 토스트가 아래 버튼 줄을 가림, iOS에서 "이미지를 내려받았어요"가 실제 받기 전에 뜰 수 있음, 그림 불러오기 시간 제한
 9. [x] 2000-01-01 무오 만세력 대조 후 테스트에 추가
 
 ## 4. 그림
@@ -88,9 +89,9 @@
 - 고양이: `design/characters/<id>/<포즈>.png` (832×832), 기본 자세 `lineup/<id>.png` (640×640)
 - id: `gap eul byeong jeong mu gi gyeong sin im gye`
 - 화면용 WebP: `design/prototype/img/`
-  - 고양이 `make_webp.py`, 택시·풍경·지도 `make_scene.py`
+  - 고양이 `make_webp.py`, 택시·풍경·지도 `make_scene.py` (원본 폴더는 별을 지운 `private/source/scene/`)
   - 앱은 복사본 `public/img/`를 쓴다. WebP를 다시 만들면 같이 복사
 - 원본 시트는 git에 없는 `private/`
 - 기사님 말하는 입: 택시 그림 위에 `talk.webp` 겹치기
 - 배경·소품 SVG로 그리지 않기 (고양이랑 안 어울림)
-- Gemini 별 표시: `lineup/gye.png` 꼬리, 택시·풍경·지도 오른쪽 아래. 계수 기본 자세는 `gye/wave.png`로 대체
+- Gemini 별 표시: 택시·풍경·지도 오른쪽 아래 별은 지웠다(`private/tools/remove_mark.py`, 원본 `private/source/poses/`는 그대로 두고 결과는 `private/source/scene/`). `lineup/gye.png` 꼬리 별은 계수 기본 자세를 `gye/wave.png`로 대체해 피함
