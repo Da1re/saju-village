@@ -41,9 +41,12 @@ export function MapSheet() {
           alt="네 지역에 마을 열여섯 곳이 있는 섬 지도"
           className="block size-full"
         />
-        {TYPE_CODES.map((type) => (
-          <MapSpot key={type} type={type} lodger={getSpotLodger(type, resident)} />
-        ))}
+        {/* 이름표 자리를 지도 크기 기준 %로 잡아서 도구 모음도 지도와 같은 크기로 겹친다. z-index 를 주지 않아 이름표 겹침 순서는 그대로다 */}
+        <div role="toolbar" aria-label="마을 열여섯 곳" className="absolute inset-0">
+          {TYPE_CODES.map((type) => (
+            <MapSpot key={type} type={type} lodger={getSpotLodger(type, resident)} />
+          ))}
+        </div>
       </div>
     </div>
   );

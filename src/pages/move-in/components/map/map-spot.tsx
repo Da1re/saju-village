@@ -3,6 +3,7 @@ import { useIsFriend } from '../../hooks';
 import { useMapStore } from '../../store';
 import { getLineupSrc, getTypeProfile } from '../../utils';
 import type { SpotLodger } from '../../utils';
+import { useSpotRoving } from './use-spot-roving';
 
 interface LodgerTag {
   label: string;
@@ -41,6 +42,7 @@ interface MapSpotProps {
 export function MapSpot({ type, lodger }: MapSpotProps) {
   const pressed = useMapStore((state) => state.spot === type);
   const pickSpot = useMapStore((state) => state.pickSpot);
+  const roving = useSpotRoving(type);
   const isFriend = useIsFriend();
   const { village, spot } = getTypeProfile(type);
   const [x, y] = spot;
@@ -51,6 +53,10 @@ export function MapSpot({ type, lodger }: MapSpotProps) {
     <button
       type="button"
       aria-pressed={pressed}
+      data-spot={type}
+      tabIndex={roving.tabIndex}
+      onFocus={roving.onFocus}
+      onKeyDown={roving.onKeyDown}
       onClick={() => pickSpot(type)}
       style={{ left: `${x * 100}%`, top: `${y * 100}%` }}
       // 이름표가 작아 손가락으로 누르기 어려워 누르는 범위만 위아래·좌우로 넓힌다

@@ -12,6 +12,7 @@ export { getNextPose } from './get-next-pose';
 export { getLineupSrc, getPoseSrc, getSceneSrc } from './get-pose-src';
 export { getRideLine } from './get-ride-line';
 export { getRideStepForError } from './get-ride-step-for-error';
+export { getRovingSpot } from './get-roving-spot';
 export { getShareCardData } from './get-share-card-data';
 export { getShareText } from './get-share-text';
 export { getShareUrl } from './get-share-url';

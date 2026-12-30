@@ -1,6 +1,6 @@
 import type { TypeProfile } from '../models';
 
-/** 시안 지도(design/prototype/map.js SPOTS)의 지역 순서다. 지도 이름표를 이 순서로 그려야 Tab 이 지역별로 이어진다 */
+/** 시안 지도(design/prototype/map.js SPOTS)의 지역 순서다. 지도 이름표를 이 순서로 그려야 화살표 키가 지역별로 이어진다 */
 export const TYPE_CODES = [
   'INFJ',
   'INFP',
