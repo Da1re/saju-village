@@ -74,7 +74,7 @@ const send = '<button class="go">대답하기</button>';
 
 function scene() {
   const { step } = state;
-  if (step === 0) return { say: '어서 타. 새 마을로 이사 가는 거지? 덜컹.', reply: choice(['네, 맞아요!']) + choice(['어… 그럴걸요?']) };
+  if (step === 0) return { say: '어서 타. 새 마을로 이사 가는 거지?', reply: choice(['네, 맞아요!']) + choice(['어… 그럴걸요?']) };
   if (step === 1) return { say: '반가워. 가는 동안 몇 개만 물어볼게.\n몇 년생이야?', reply: `<label class="ask">${input('y', 4, '1998')}년생이요</label>${send}`, check: checkYear };
   if (step === 2) return { say: '생일은 언제야?\n양력으로 말해 줘.', reply: `<div class="ask"><label>${input('m', 2, '3')}월</label><label>${input('d', 2, '14')}일이요</label></div>${send}`, check: checkDay };
   if (step === LAST) return { say: `${reaction(3)}\n자, 다 왔다. 저기 누가 마중 나왔는데?`, reply: '<button class="go">내리기</button>' };

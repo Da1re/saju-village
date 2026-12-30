@@ -14,7 +14,7 @@ interface RideQuestion {
   choices: readonly [RideChoice, RideChoice];
 }
 
-export const GREET_LINE = '어서 타. 새 마을로 이사 가는 거지? 덜컹.';
+export const GREET_LINE = '어서 타. 새 마을로 이사 가는 거지?';
 export const YEAR_LINE = '반가워. 가는 동안 몇 개만 물어볼게.\n몇 년생이야?';
 export const BIRTHDAY_LINE = '생일은 언제야?\n양력으로 말해 줘.';
 export const WINTER_LINE = '한겨울에 태어났구나. 귤 좋아하겠네.';
@@ -26,19 +26,23 @@ export const QUESTIONS: readonly RideQuestion[] = [
   {
     ask: '저 앞에서 모르는 고양이가 같이 타자는데, 어떻게 할래?',
     choices: [
-      { label: '어디 가냐고 물어봐요', letter: 'E', reaction: '말동무 생겨서 좋네, 덜컹.' },
+      { label: '어디 가냐고 물어봐요', letter: 'E', reaction: '말동무 생겨서 좋네.' },
       {
         label: '조용히 창밖을 봐요',
         letter: 'I',
-        reaction: '나도 그래. 조용히 갈게. 근데 하나만 더.',
+        reaction: '나도 조용한 게 좋아. 근데 궁금한 건 못 참지.',
       },
     ],
   },
   {
     ask: '저기 저 구름, 뭐 같아?',
     choices: [
-      { label: '비 올 것 같은데요', letter: 'S', reaction: '눈썰미 좋네. 우산 챙겼지?' },
-      { label: '하품하는 고래요', letter: 'N', reaction: '듣고 보니 진짜 고래네, 덜컹.' },
+      {
+        label: '비 올 것 같은데요',
+        letter: 'S',
+        reaction: '눈썰미 좋네. 와이퍼 미리 닦아 둬야겠다.',
+      },
+      { label: '하품하는 고래요', letter: 'N', reaction: '듣고 보니 진짜 고래네.' },
     ],
   },
   {
@@ -51,8 +55,8 @@ export const QUESTIONS: readonly RideQuestion[] = [
   {
     ask: '마을에 내리면 뭐부터 할 거야?',
     choices: [
-      { label: '할 일을 적어 왔어요', letter: 'J', reaction: '든든하네, 덜컹.' },
-      { label: '내려서 생각할래요', letter: 'P', reaction: '그게 여행이지, 덜컹.' },
+      { label: '할 일을 적어 왔어요', letter: 'J', reaction: '든든하네.' },
+      { label: '내려서 생각할래요', letter: 'P', reaction: '그게 여행이지.' },
     ],
   },
 ];
