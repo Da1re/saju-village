@@ -17,7 +17,7 @@ export function OwnCardActions() {
   const guard = useMountGuard();
 
   return (
-    <div className="mt-4.5 grid gap-2.5 min-[800px]:mx-auto min-[800px]:w-[400px]">
+    <div className="relative mt-4.5 grid gap-2.5 min-[800px]:mx-auto min-[800px]:w-[400px]">
       <div className="flex gap-2.5">
         <CardActionButton onClick={guard(shareImage)}>이미지 저장</CardActionButton>
         <CardActionButton onClick={guard(shareLink)}>링크 공유</CardActionButton>
