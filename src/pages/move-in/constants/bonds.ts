@@ -1,4 +1,4 @@
-// 시안 design/prototype/match.js 를 그대로 옮겼다. 문구는 초안이다
+// 시안 design/prototype/match.js 를 그대로 옮겼다
 
 /** 천간합 짝 순서(갑기·을경·병신·정임·무계). 짝의 천간 순번 % 5 가 인덱스라 순서를 바꾸면 안 된다 */
 export const CAT_BONDS = [

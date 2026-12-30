@@ -1,4 +1,4 @@
-// 시안 design/prototype/cats.js 의 [포즈, 대사] 쌍을 그대로 옮겼다. 대사는 초안이다
+// 시안 design/prototype/cats.js 의 [포즈, 대사] 쌍을 그대로 옮겼다
 import type { StemId } from './stem-ids';
 
 /** 포즈 이름이 주민끼리 겹쳐서(sit, wink, shy …) 주민 → 포즈 2단으로 둔다 */
