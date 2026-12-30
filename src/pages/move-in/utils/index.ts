@@ -5,6 +5,7 @@ export { getCheckColor } from './get-check-color';
 export { getErrorField } from './get-error-field';
 export { getFirstPose } from './get-first-pose';
 export { getIlgan } from './get-ilgan';
+export { getInstanceKey } from './get-instance-key';
 export { getMateStem } from './get-mate-stem';
 export { getMateType } from './get-mate-type';
 export { getNextPose } from './get-next-pose';
