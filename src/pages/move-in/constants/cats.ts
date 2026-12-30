@@ -15,7 +15,7 @@ export const CATS: Record<StemId, CatProfile> = {
     stemLabel: '을목 乙',
     check: '#f3a7b8',
     photo: '#eef6e2',
-    about: '바람에 휘어도 다시 감아 오르는 덩굴의 날에 태어났어요. 부드러운데 끈질겨요.',
+    about: '바람에 휘어도 다시 감아 오르는 꽃덩굴의 날에 태어났어요. 부드러운데 끈질겨요.',
   },
   byeong: {
     name: '해 고양이',
