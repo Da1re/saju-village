@@ -1,4 +1,4 @@
-// 대사는 초안이라 design/prototype/ride.js·app.js 문구를 그대로 옮겨 두고 한곳에서 다듬는다.
+// 대사를 한곳에서 고치려고 design/prototype/ride.js·app.js 문구를 여기 모았다.
 // 질문은 우리가 지은 것이고 공식 성격유형 문항이 아니다
 
 interface RideChoice {

@@ -27,7 +27,8 @@ export const FALLBACK_SPOT: TypeCode = 'INFP';
 
 export type TypeLetter = 'E' | 'I' | 'S' | 'N' | 'T' | 'F' | 'J' | 'P';
 
-// 수식어는 cats.js TYPES, 마을은 ride.js VILLAGES, 자리는 map.js SPOTS 를 그대로 옮겼다. 문구는 초안이다
+// 수식어는 cats.js TYPES, 마을은 ride.js VILLAGES, 자리는 map.js SPOTS 를 그대로 옮겼다
+// 수식어·마을 이름은 아직 초안이다
 export const TYPE_PROFILES: Record<TypeCode, TypeProfile> = {
   INFJ: { adjective: '속으로 다 아는', village: '안개 숲 마을', spot: [0.22, 0.37] },
   INFP: { adjective: '혼자 뭉클해진', village: '노을 언덕 마을', spot: [0.31, 0.25] },
@@ -47,6 +48,7 @@ export const TYPE_PROFILES: Record<TypeCode, TypeProfile> = {
   ESFP: { adjective: '춤부터 추는', village: '축제 마을', spot: [0.845, 0.845] },
 };
 
+// 습관 문구는 아직 초안이다
 /** 유형 네 글자를 한 글자씩 꺼내 읽어서 키는 string 으로 열고, 여덟 글자가 다 있는지는 satisfies 로 확인한다 */
 export const HABITS: Record<string, string> = {
   E: '초인종이 울리면 제일 먼저 나가요',

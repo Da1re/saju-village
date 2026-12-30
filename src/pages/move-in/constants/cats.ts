@@ -1,4 +1,4 @@
-// 시안 design/prototype/cats.js 를 그대로 옮겼다. 소개 문구는 초안이다
+// 시안 design/prototype/cats.js 를 그대로 옮겼다
 import type { CatProfile } from '../models';
 import type { StemId } from './stem-ids';
 
